@@ -1,10 +1,10 @@
 import 'package:meatzo/presentation/Global_widget/bottomNavigationbar.dart';
-import 'package:meatzo/screens/AuthScreen/Phone_Auth_page.dart';
+import 'package:meatzo/features/auth/phone_login/presentation/pages/Phone_Auth_page.dart';
 import 'package:meatzo/screens/Mycart/Screens/MyCartScreen.dart';
 import 'package:meatzo/screens/Order/Profile/refund_policy_screen.dart';
 import 'package:meatzo/screens/Order/Profile/return_policy_screen.dart';
 import 'package:meatzo/screens/Order/Profile/shipping_policy_screen.dart';
-import 'package:meatzo/screens/Screen/HomeScrens/home_page_screen.dart';
+import 'package:meatzo/features/home/presentation/HomeScrens/home_page_screen.dart';
 import 'package:meatzo/screens/Order/Profile/terms_and_conditions_screen.dart';
 import 'package:meatzo/screens/Order/Profile/profileScreen.dart';
 import 'package:meatzo/presentation/Global_widget/SplashScreen.dart';

@@ -1,6 +1,5 @@
 // part of 'internet_cubit.dart';
 
-
 // import 'package:equatable/equatable.dart';
 
 // enum ConnectivityStatus { connected, disconnected }

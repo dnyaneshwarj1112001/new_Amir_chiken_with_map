@@ -2,9 +2,9 @@ import 'package:meatzo/presentation/Global_widget/AppbarGlobal.dart';
 import 'package:meatzo/presentation/Global_widget/Appcolor.dart';
 import 'package:meatzo/presentation/Global_widget/apptext.dart';
 import 'package:meatzo/presentation/Global_widget/gap.dart';
-import 'package:meatzo/screens/AuthScreen/Phone_Auth_page.dart';
+import 'package:meatzo/features/auth/phone_login/presentation/pages/Phone_Auth_page.dart';
 import 'package:meatzo/screens/Order/My_Order.dart';
-import 'package:meatzo/screens/Screen/HomeScrens/home_page_screen.dart';
+import 'package:meatzo/features/home/presentation/HomeScrens/home_page_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:meatzo/presentation/Global_widget/app_routes.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -122,23 +122,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     Navigator.pushNamed(context, AppRoutes.termsAndConditions),
               ),
               _buildProfileOption(
-                
-                Icons
-                    .monetization_on_outlined, 
+                Icons.monetization_on_outlined,
                 "Refund Policy",
                 () => Navigator.pushNamed(context, AppRoutes.refundPolicy),
               ),
               _buildProfileOption(
-                
-                Icons
-                    .assignment_return_outlined, 
+                Icons.assignment_return_outlined,
                 "Return Policy",
                 () => Navigator.pushNamed(context, AppRoutes.returnPolicy),
               ),
               _buildProfileOption(
-                
-                Icons
-                    .local_shipping, 
+                Icons.local_shipping,
                 "Shipping Policy",
                 () => Navigator.pushNamed(context, AppRoutes.shippingPolicy),
               ),
@@ -146,7 +140,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 Icons.notification_add,
                 "Notifications",
                 () {
-                  
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(content: Text('Notifications coming soon')),
                   );
@@ -172,7 +165,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 "Logout",
                 () async {
                   final prefs = await SharedPreferences.getInstance();
-                  await prefs.clear(); 
+                  await prefs.clear();
                   if (!mounted) return;
                   Navigator.pushAndRemoveUntil(
                     context,

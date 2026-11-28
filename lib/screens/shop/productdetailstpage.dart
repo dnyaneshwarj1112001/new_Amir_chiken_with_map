@@ -75,7 +75,8 @@ class _ProductDetailListState extends State<ProductDetailList>
           text: shop['name'] ?? 'Unknown', // Shop name for display
           shopId: shop['id']?.toString() ?? '', // Shop ID, converted to string
           images: shop['image'] ?? '', // Shop image URL
-          deliveryIn: shop['delivery_time'] ?? 'N/A', // Assuming a 'delivery_time' field exists, otherwise use a default
+          deliveryIn: shop['delivery_time'] ??
+              'N/A', // Assuming a 'delivery_time' field exists, otherwise use a default
           closedAt: shop['closes_at'] ?? 'N/A', // Shop closing time
           openAt: shop['opens_at'] ?? 'N/A', // Shop opening time
           latitude: shop['lat']?.toString() ?? '', // Shop latitude
@@ -97,14 +98,16 @@ class _ProductDetailListState extends State<ProductDetailList>
               child: CircularProgressIndicator(color: Appcolor.primaryRed),
             )
           : _shops.isEmpty
-              ? const Center(child: Text("No shops available for this category."))
+              ? const Center(
+                  child: Text("No shops available for this category."))
               : Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: FadeTransition(
                     opacity: _animation,
                     child: GridView.builder(
                       physics: const BouncingScrollPhysics(),
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
                         crossAxisSpacing: 12,
                         mainAxisSpacing: 12,
@@ -137,11 +140,16 @@ class _ProductDetailListState extends State<ProductDetailList>
                                 children: [
                                   Expanded(
                                     flex: 5,
-                                    child: Image.network( // Use Image.network for shop image
-                                      shop['image'] ?? 'https://via.placeholder.com/150', // Placeholder if image is null
+                                    child: Image.network(
+                                      // Use Image.network for shop image
+                                      shop['image'] ??
+                                          'https://via.placeholder.com/150', // Placeholder if image is null
                                       fit: BoxFit.cover,
-                                      errorBuilder: (context, error, stackTrace) {
-                                        return const Center(child: Icon(Icons.broken_image, size: 50, color: Colors.grey));
+                                      errorBuilder:
+                                          (context, error, stackTrace) {
+                                        return const Center(
+                                            child: Icon(Icons.broken_image,
+                                                size: 50, color: Colors.grey));
                                       },
                                     ),
                                   ),

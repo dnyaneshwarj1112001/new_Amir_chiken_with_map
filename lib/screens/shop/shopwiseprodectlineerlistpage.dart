@@ -140,7 +140,7 @@ class _ShopwiseProductLinearListState extends State<ShopwiseProductLinearList> {
       );
     }
 
-    return Stack( 
+    return Stack(
       children: [
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,8 +234,8 @@ class _ShopwiseProductLinearListState extends State<ShopwiseProductLinearList> {
                                   (i) => DropdownMenuItem<int>(
                                     value: i,
                                     child: Padding(
-                                      padding:
-                                          const EdgeInsets.symmetric(vertical: 4),
+                                      padding: const EdgeInsets.symmetric(
+                                          vertical: 4),
                                       child: Text(prices[i]['size']),
                                     ),
                                   ),
@@ -283,7 +283,8 @@ class _ShopwiseProductLinearListState extends State<ShopwiseProductLinearList> {
                           child: Row(
                             children: [
                               const SizedBox(width: 4),
-                              if (selectedPrice['discount_percentage'] != "0.00")
+                              if (selectedPrice['discount_percentage'] !=
+                                  "0.00")
                                 Container(
                                   padding: const EdgeInsets.symmetric(
                                       horizontal: 6, vertical: 2),
@@ -323,12 +324,8 @@ class _ShopwiseProductLinearListState extends State<ShopwiseProductLinearList> {
 
                             print("Add to cart result: $result");
 
-                            
-                            showCenteredSnackBar(
-                                result['message'], true 
-                                );
+                            showCenteredSnackBar(result['message'], true);
 
-                            
                             fetchCartItems();
                           },
                           child: Container(
@@ -388,10 +385,10 @@ class _ShopwiseProductLinearListState extends State<ShopwiseProductLinearList> {
             ),
           ],
         ),
-        if (cartItems.isNotEmpty) 
+        if (cartItems.isNotEmpty)
           Positioned(
-            top: 10, 
-            right: -15,  
+            top: 10,
+            right: -15,
             child: ElevatedButton.icon(
               onPressed: () async {
                 final result = await Navigator.push(
@@ -406,7 +403,6 @@ class _ShopwiseProductLinearListState extends State<ShopwiseProductLinearList> {
                 style: const TextStyle(color: Colors.redAccent),
               ),
               style: ElevatedButton.styleFrom(
-              
                 elevation: 5,
                 backgroundColor: const Color.fromARGB(255, 255, 247, 247),
                 shape: RoundedRectangleBorder(

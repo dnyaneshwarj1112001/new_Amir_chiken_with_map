@@ -8,7 +8,6 @@ class DummyData {
     "lib/innitiel_screens/images/shop9.png",
     "lib/innitiel_screens/images/shop10.png",
     "lib/innitiel_screens/images/shop10.png",
-
   ];
 
   static List<String> shopNames = [

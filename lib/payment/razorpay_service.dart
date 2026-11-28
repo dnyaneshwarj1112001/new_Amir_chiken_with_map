@@ -69,7 +69,7 @@ class RazorpayService {
 
       final options = {
         'key': keyId,
-        'amount': (amount * 100).toInt(), 
+        'amount': (amount * 100).toInt(),
         'name': 'Meatzo',
         'description': description ?? 'Payment for order',
         'prefill': {
@@ -86,9 +86,9 @@ class RazorpayService {
     } catch (e) {
       if (onFailure != null) {
         onFailure!(PaymentFailureResponse(
-          0, 
-          'Failed to start payment: $e', 
-          null, 
+          0,
+          'Failed to start payment: $e',
+          null,
         ));
       }
     }

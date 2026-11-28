@@ -1,15 +1,15 @@
-// lib/screens/shop/allshopsgridpage.dart
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
+import 'package:meatzo/features/home/domain/entities/homeEntities.dart';
 import 'package:meatzo/presentation/Global_widget/AppbarGlobal.dart';
 import 'package:meatzo/presentation/Global_widget/Appcolor.dart';
-import 'package:meatzo/presentation/Global_widget/apptext.dart'; // Assuming you use Apptext here
-import 'package:meatzo/presentation/Global_widget/emtydata.dart'; // Import EmptyStateWidget
-import 'package:meatzo/screens/shop/ShopDetailsPage.dart'; // Import ShopDetailsPage
+import 'package:meatzo/presentation/Global_widget/apptext.dart';
+import 'package:meatzo/presentation/Global_widget/emtydata.dart';
+import 'package:meatzo/screens/shop/ShopDetailsPage.dart';
 
 class AllShopsGridPage extends StatefulWidget {
-  final List<dynamic> shops; // This will now hold your fetched real shop data
+  final List<dynamic> shops;
 
-  // Removed dummy data parameters like 'pincode', 'text', 'images', 'subtitle', 'time'
   const AllShopsGridPage({
     super.key,
     required this.shops,
@@ -20,21 +20,59 @@ class AllShopsGridPage extends StatefulWidget {
 }
 
 class _AllShopsGridPageState extends State<AllShopsGridPage> {
+  // Helper to safely extract fields whether `shop` is a ShopEntity or a Map
+  Map<String, String> _extractShopData(dynamic shop) {
+    if (shop is ShopEntity) {
+      return {
+        'id': shop.id.toString(),
+        'name': shop.name,
+        'image': shop.image,
+        'opens_at': shop.opensAt ?? 'N/A',
+        'closes_at': shop.closesAt ?? 'N/A',
+        'pincode': shop.pincode?.toString() ?? 'N/A',
+        'delivery_time': '30-40 Mins',
+        'lat': '',
+        'lng': '',
+      };
+    } else if (shop is Map<String, dynamic>) {
+      return {
+        'id': shop['id']?.toString() ?? '',
+        'name': shop['name']?.toString() ?? 'Unknown',
+        'image': shop['image']?.toString() ?? '',
+        'opens_at': shop['opens_at']?.toString() ?? 'N/A',
+        'closes_at': shop['closes_at']?.toString() ?? 'N/A',
+        'pincode': shop['pincode']?.toString() ?? 'N/A',
+        'delivery_time': shop['delivery_time']?.toString() ?? '30-40 Mins',
+        'lat': shop['lat']?.toString() ?? '',
+        'lng': shop['lng']?.toString() ?? '',
+      };
+    }
+    return {
+      'id': '',
+      'name': 'Unknown',
+      'image': '',
+      'opens_at': 'N/A',
+      'closes_at': 'N/A',
+      'pincode': 'N/A',
+      'delivery_time': '30-40 Mins',
+      'lat': '',
+      'lng': '',
+    };
+  }
 
-  /// Navigates to the ShopDetailsPage, passing all necessary shop information.
-  void navigateToDetails(Map<String, dynamic> shop) {
+  void navigateToDetails(Map<String, String> shopData) {
     Navigator.push(
       context,
       MaterialPageRoute(
         builder: (context) => ShopDetailsPage(
-          text: shop['name'] ?? 'Unknown', // Shop name for display
-          shopId: shop['id']?.toString() ?? '', // Shop ID, converted to string
-          images: shop['image'] ?? '', // Shop image URL
-          deliveryIn: shop['delivery_time'] ?? 'N/A', // Assuming a 'delivery_time' field exists, otherwise use a default
-          closedAt: shop['closes_at'] ?? 'N/A', // Shop closing time
-          openAt: shop['opens_at'] ?? 'N/A', // Shop opening time
-          latitude: shop['lat'] ?? '', // Shop latitude
-          lagitude: shop['lng'] ?? '', // Shop longitude
+          text: shopData['name'] ?? 'Unknown',
+          shopId: shopData['id'] ?? '',
+          images: shopData['image'] ?? '',
+          deliveryIn: shopData['delivery_time'] ?? '30-40 Mins',
+          closedAt: shopData['closes_at'] ?? 'N/A',
+          openAt: shopData['opens_at'] ?? 'N/A',
+          latitude: shopData['lat'] ?? '',
+          lagitude: shopData['lng'] ?? '',
         ),
       ),
     );
@@ -48,7 +86,7 @@ class _AllShopsGridPageState extends State<AllShopsGridPage> {
         body: const EmptyStateWidget(
           message: "No shops available.",
           icon: Icons.store_mall_directory,
-          height: 240, // You might adjust this height
+          height: 240,
         ),
       );
     }
@@ -57,74 +95,89 @@ class _AllShopsGridPageState extends State<AllShopsGridPage> {
       backgroundColor: Colors.grey[100],
       appBar: CustomAppBar(title: 'All Shops'),
       body: Padding(
-        padding: const EdgeInsets.all(8.0),
+        padding: const EdgeInsets.all(10.0),
         child: GridView.builder(
           physics: const BouncingScrollPhysics(),
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2, // Two columns for the shop grid
-            crossAxisSpacing: 12, // Horizontal spacing
-            mainAxisSpacing: 12, // Vertical spacing
-            childAspectRatio: 0.75, // Aspect ratio for each grid item
+            crossAxisCount: 2,
+            crossAxisSpacing: 12,
+            mainAxisSpacing: 12,
+            childAspectRatio: 0.72,
           ),
           itemCount: widget.shops.length,
           itemBuilder: (context, index) {
-            final shop = widget.shops[index]; // Get the current shop data
-            final shopId = shop['id']?.toString() ?? '';
-            final shopName = shop['name'] ?? 'Unknown';
-            final shopImage = shop['image'] ?? '';
-            final opensAt = shop['opens_at'] ?? 'N/A';
-            final pincode = shop['pincode']?.toString() ?? 'N/A';
-            // Assuming 'delivery_time' or similar field for estimated delivery
-            final deliveryTime = shop['delivery_time'] ?? '30-40 Mins';
+            final shopData = _extractShopData(widget.shops[index]);
+            final shopId = shopData['id']!;
+            final shopName = shopData['name']!;
+            final shopImage = shopData['image']!;
+            final opensAt = shopData['opens_at']!;
+            final pincode = shopData['pincode']!;
+            final deliveryTime = shopData['delivery_time']!;
 
             if (shopId.isEmpty || shopName == 'Unknown') {
-              return const SizedBox.shrink(); // Hide invalid shop entries
+              return const SizedBox.shrink();
             }
 
             return Card(
-              elevation: 5,
-              shadowColor: Colors.black45,
+              elevation: 4,
+              shadowColor: Colors.black26,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
               clipBehavior: Clip.antiAlias,
               child: InkWell(
-                onTap: () => navigateToDetails(shop), // Tap to open shop details
+                onTap: () => navigateToDetails(shopData),
                 splashColor: Appcolor.primaryRed.withOpacity(0.2),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
                       flex: 5,
-                      child: Image.network(
-                        shopImage.isNotEmpty ? shopImage : '[https://via.placeholder.com/150](https://via.placeholder.com/150)', // Use shop image, with fallback
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return Container(
-                            color: Colors.grey[300],
-                            child: const Icon(
-                              Icons.broken_image,
-                              color: Colors.red,
-                              size: 40,
+                      child: shopImage.isNotEmpty
+                          ? CachedNetworkImage(
+                              imageUrl: shopImage,
+                              httpHeaders: const {'Connection': 'close'},
+                              fit: BoxFit.cover,
+                              placeholder: (context, url) => Container(
+                                color: Colors.grey[200],
+                                child: const Center(
+                                  child:
+                                      CircularProgressIndicator(strokeWidth: 2),
+                                ),
+                              ),
+                              errorWidget: (context, url, error) => Container(
+                                color: Colors.grey[300],
+                                child: const Icon(
+                                  Icons.storefront,
+                                  color: Colors.red,
+                                  size: 40,
+                                ),
+                              ),
+                            )
+                          : Container(
+                              color: Colors.grey[300],
+                              child: const Icon(
+                                Icons.storefront,
+                                color: Colors.red,
+                                size: 40,
+                              ),
                             ),
-                          );
-                        },
-                      ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 8.0, vertical: 6.0),
                       child: Column(
                         children: [
                           Apptext(
                             text: shopName,
                             fontWeight: FontWeight.bold,
-                            size: 14
+                            size: 14,
                           ),
-                          const SizedBox(height: 4),
+                          const SizedBox(height: 3),
                           Text(
                             "Opens: $opensAt",
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 11.5,
                               color: Colors.grey,
                             ),
                           ),
@@ -132,56 +185,53 @@ class _AllShopsGridPageState extends State<AllShopsGridPage> {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              const Icon(Icons.location_on, size: 14, color: Colors.red),
+                              const Icon(Icons.location_on,
+                                  size: 13, color: Colors.red),
+                              const SizedBox(width: 2),
                               Text(
-                                "$pincode",
+                                pincode,
                                 style: const TextStyle(
                                   color: Colors.grey,
-                                  fontSize: 12,
+                                  fontSize: 11.5,
                                 ),
                               ),
                             ],
                           ),
-                           const SizedBox(height: 2),
+                          const SizedBox(height: 2),
                           Text(
-                            "Delivery in: $deliveryTime",
+                            "Delivery: $deliveryTime",
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontSize: 12,
+                              fontSize: 11.5,
                               color: Colors.green,
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ],
                       ),
                     ),
-                    const Spacer(),
                     Container(
-                      height: 40, // Increased height for better tap area
+                      height: 38,
                       width: double.infinity,
                       decoration: BoxDecoration(
                         color: Appcolor.primaryRed,
-                        borderRadius: const BorderRadius.only(
-                          bottomLeft: Radius.circular(16), // Match card border radius
-                          bottomRight: Radius.circular(16), // Match card border radius
-                        ),
                       ),
-                      child: InkWell(
-                        onTap: () => navigateToDetails(shop), // Tap to open shop details
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: const [
-                            Text(
-                              "Shop Now",
-                              style: TextStyle(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                                fontSize: 14,
-                              ),
+                      child: const Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            "Shop Now",
+                            style: TextStyle(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13.5,
                             ),
-                            SizedBox(width: 8),
-                            Icon(Icons.shopping_cart, color: Colors.white, size: 20),
-                          ],
-                        ),
+                          ),
+                          SizedBox(width: 6),
+                          Icon(Icons.shopping_cart,
+                              color: Colors.white, size: 18),
+                        ],
                       ),
                     ),
                   ],

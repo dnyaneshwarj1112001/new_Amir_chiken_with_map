@@ -1,4 +1,4 @@
-import 'package:meatzo/screens/AuthScreen/Phone_Auth_page.dart';
+import 'package:meatzo/features/auth/phone_login/presentation/pages/Phone_Auth_page.dart';
 
 import 'package:meatzo/screens/Order/OrderRecipt1.dart';
 import 'package:meatzo/screens/Order/Profile/profileScreen.dart';

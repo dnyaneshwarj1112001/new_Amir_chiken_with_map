@@ -26,7 +26,7 @@ class OrderDetailq {
 
       if (response.statusCode == 200) {
         final data = jsonDecode(response.body);
-      
+
         if (data['orders'] is List) {
           print("Orders fetched successfully");
           return data['orders'];

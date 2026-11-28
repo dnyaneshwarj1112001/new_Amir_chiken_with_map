@@ -23,7 +23,8 @@ class CustomSearchBar extends StatelessWidget {
               controller: controller,
               onChanged: onChanged,
               decoration: InputDecoration(
-                prefixIcon: const Icon(Icons.search_rounded, color: Colors.grey),
+                prefixIcon:
+                    const Icon(Icons.search_rounded, color: Colors.grey),
                 hintText: hintText,
                 hintStyle: const TextStyle(color: Colors.grey),
                 filled: true,

@@ -1,5 +1,5 @@
-import 'package:meatzo/screens/AuthScreen/Phone_Auth_page.dart';
-import 'package:meatzo/screens/Screen/HomeScrens/home_page_screen.dart';
+import 'package:meatzo/features/auth/phone_login/presentation/pages/Phone_Auth_page.dart';
+import 'package:meatzo/features/home/presentation/HomeScrens/home_page_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:onboarding_intro_screen/onboarding_screen.dart';
 

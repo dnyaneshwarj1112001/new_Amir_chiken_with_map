@@ -48,8 +48,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       ),
       body: ListView(
         children: [
-         
-          
           _buildSection(
             "About",
             [

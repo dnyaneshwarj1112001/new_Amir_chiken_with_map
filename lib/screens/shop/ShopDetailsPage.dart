@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:meatzo/helper/util.dart';
 import 'package:meatzo/presentation/Global_widget/apptext.dart';
 import 'package:meatzo/presentation/Global_widget/dummyimages.dart';
-import 'package:meatzo/screens/Screen/HomeScrens/serchbar.dart';
+import 'package:meatzo/features/home/presentation/HomeScrens/serchbar.dart';
 import 'package:meatzo/screens/shop/shopwiseprodectlineerlistpage.dart';
 import 'package:flutter/material.dart';
 import 'package:meatzo/presentation/Global_widget/Appcolor.dart';

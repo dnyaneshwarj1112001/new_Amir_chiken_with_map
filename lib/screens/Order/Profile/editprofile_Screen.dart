@@ -16,9 +16,7 @@ class _EditprofileScreenState extends State<EditprofileScreen> {
       ),
       body: Form(
         child: Column(
-          children: [
-            TextFormField()
-            ],
+          children: [TextFormField()],
         ),
       ),
     );

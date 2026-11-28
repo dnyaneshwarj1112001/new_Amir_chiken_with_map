@@ -1,6 +1,6 @@
-import 'package:meatzo/screens/AuthScreen/custome_Next_button.dart';
+import 'package:meatzo/features/auth/phone_login/presentation/widgets/custome_Next_button.dart';
 import 'package:meatzo/presentation/Global_widget/gap.dart';
-import 'package:meatzo/screens/AuthScreen/Phone_Auth_page.dart';
+import 'package:meatzo/features/auth/phone_login/presentation/pages/Phone_Auth_page.dart';
 
 import 'package:meatzo/screens/Screen/User_Account/custometextfield/CustomTextFormField.dart';
 import 'package:meatzo/screens/Screen/User_Account/user_create_bloc.dart';

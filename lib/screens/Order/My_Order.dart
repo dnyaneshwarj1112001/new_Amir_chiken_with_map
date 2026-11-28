@@ -2,7 +2,7 @@ import 'package:meatzo/helper/util.dart';
 import 'package:meatzo/presentation/Global_widget/AppbarGlobal.dart';
 import 'package:meatzo/presentation/Global_widget/Appcolor.dart';
 import 'package:meatzo/presentation/trackorderMap.page/TrackOrderPage.dart';
-import 'package:meatzo/screens/AuthScreen/custome_Next_button.dart';
+import 'package:meatzo/features/auth/phone_login/presentation/widgets/custome_Next_button.dart';
 import 'package:meatzo/presentation/Global_widget/gap.dart';
 import 'package:meatzo/screens/Order/TrackOrderPage.dart';
 import 'package:meatzo/screens/Order/orderService/delivarychargesservice.dart';

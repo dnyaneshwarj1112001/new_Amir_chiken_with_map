@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:meatzo/presentation/Global_widget/bottomNavigationbar.dart';
 import 'package:meatzo/presentation/Global_widget/gap.dart';
 import 'package:meatzo/presentation/Global_widget/Onbording%20Screen/preScreens.dart';
-import 'package:meatzo/screens/Screen/HomeScrens/home_page_screen.dart';
+import 'package:meatzo/features/home/presentation/HomeScrens/home_page_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -76,5 +76,5 @@ class _SplashScreenState extends State<SplashScreen> {
         ],
       ),
     );
-  } 
+  }
 }

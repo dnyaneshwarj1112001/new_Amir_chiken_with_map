@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:meatzo/presentation/Global_widget/AppbarGlobal.dart';
 import 'package:meatzo/presentation/Global_widget/Appcolor.dart';
@@ -59,8 +58,7 @@ class ReturnPolicyScreen extends StatelessWidget {
             _buildSection(
               "Contacting Us",
               "If you have any questions about this Return Policy or need assistance with your return, please contact us at meatzo123@gmail.com or call us at +91 9325279918.",
-              fontSize:
-                  16, 
+              fontSize: 16,
             ),
             Padding(
               padding: const EdgeInsets.only(top: 16.0),
@@ -88,7 +86,7 @@ class ReturnPolicyScreen extends StatelessWidget {
           Text(
             title,
             style: TextStyle(
-              fontSize: fontSize, 
+              fontSize: fontSize,
               fontWeight: FontWeight.bold,
               color: Appcolor.primaryRed,
             ),

@@ -1,6 +1,6 @@
 import 'package:meatzo/screens/Mycart/Screens/MyCartScreen.dart';
 import 'package:flutter/material.dart';
-import 'package:meatzo/screens/Screen/HomeScrens/home_page_screen.dart';
+import 'package:meatzo/features/home/presentation/HomeScrens/home_page_screen.dart';
 
 import 'package:meatzo/screens/Order/My_Order.dart';
 import 'package:meatzo/screens/Order/Profile/profileScreen.dart';
