@@ -77,4 +77,3 @@ class Shops extends Equatable {
     return data?.map((shop) => shop.toEntity()).toList() ?? [];
   }
 }
-

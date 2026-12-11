@@ -4,7 +4,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ShopService {
-  static const String _baseUrl = "https://meatzo.com/api";
+  static const String _baseUrl = "http://10.0.2.2:8000/api";
 
   /// Fetches a list of shops belonging to a specific category.
   /// Requires an authentication token from SharedPreferences.

@@ -54,7 +54,7 @@ dependencies:
   dio: ^5.8.0+1
 
                            # If you encounter issues with `build_runner`, consider moving it to dev_dependencies.
-  razorpay_flutter: ^1.4.0
+ 
   # Connectivity and location services
   connectivity_plus: ^6.0.0 # Added a compatible version, as it was missing one
   internet_connection_checker: ^3.0.1
@@ -76,6 +76,7 @@ dependencies:
   retrofit: '>=4.4.1 <4.5.0'
   get_it: ^9.3.0
   cached_network_image: ^3.4.1
+  razorpay_flutter: ^1.4.7
 
 dev_dependencies:
   flutter_test:

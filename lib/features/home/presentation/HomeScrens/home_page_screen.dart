@@ -6,6 +6,7 @@ import 'package:meatzo/core/widgets/app_dialogs.dart';
 
 import 'package:meatzo/features/home/presentation/bloc/get_home_data_cubit.dart';
 import 'package:meatzo/features/home/presentation/bloc/get_home_data_state.dart';
+import 'package:meatzo/features/pincode/presentation/bloc/cubit/pincode_cubit.dart';
 import 'package:meatzo/screens/Mycart/Screens/Addtocartservice.dart';
 import 'package:flutter/material.dart';
 import 'package:carousel_slider/carousel_slider.dart';
@@ -16,14 +17,13 @@ import 'package:http/http.dart' as http;
 // import 'package:connectivity_plus/connectivity_plus.dart'; // If you're using this
 
 import 'package:meatzo/presentation/Global_widget/Appcolor.dart';
-import 'package:meatzo/presentation/Global_widget/apptext.dart';
 import 'package:meatzo/presentation/Global_widget/gap.dart';
 
 import 'package:meatzo/features/home/presentation/HomeScrens/pincodepopup.dart';
 import 'package:meatzo/features/home/presentation/HomeScrens/pin_Code_service.dart';
 import 'package:meatzo/screens/shop/allshopsgridpage.dart'; // Ensure this file exists
 import 'package:meatzo/features/home/presentation/HomeScrens/near_shops.dart';
-import 'package:meatzo/features/home/presentation/HomeScrens/shopsListHorizontal.dart';
+import 'package:meatzo/features/home/presentation/HomeScrens/All_categories.dart';
 import 'package:meatzo/screens/Mycart/Screens/mycartapiservice.dart';
 
 class HomePageScreen extends StatefulWidget {
@@ -34,9 +34,6 @@ class HomePageScreen extends StatefulWidget {
 }
 
 class _HomePageScreenState extends State<HomePageScreen> {
-  List<dynamic> BannerList = [];
-  List<dynamic> categories = [];
-  List<dynamic> shoplist = [];
   String? SelectedPincode;
   bool isLoding = true;
   int _currentBannerIndex = 0;
@@ -47,6 +44,7 @@ class _HomePageScreenState extends State<HomePageScreen> {
   void initState() {
     super.initState();
     // _initializeData();
+    // _checkAndShowPincode();
   }
 
   Future<void> _initializeData() async {
@@ -54,52 +52,6 @@ class _HomePageScreenState extends State<HomePageScreen> {
 
     final prefs = await SharedPreferences.getInstance();
     _lastConfirmedPincode = prefs.getString('selected_pincode');
-  }
-
-  Future<void> gethomepageData() async {
-    if (!mounted) return;
-
-    try {
-      const baseurl = "http://10.0.2.2:8000/api/home";
-
-      final prefs = await SharedPreferences.getInstance();
-      final token = prefs.getString("auth_token");
-
-      final response = await http.get(Uri.parse(baseurl), headers: {
-        'Authorization': "Bearer $token",
-        'Accept': 'application/json',
-      });
-
-      if (!mounted) return;
-
-      if (response.statusCode == 200) {
-        final data = jsonDecode(response.body);
-        final banners = data['banners'];
-        final Categoriesdata = data["categories"]; // Correctly get categories
-        final shoplistdata = data['shops']['data'];
-        // Util.pretty(banners); // Assuming Util.pretty is for logging
-        setState(() {
-          BannerList = banners;
-          categories = Categoriesdata; // Set the categories list
-          shoplist = shoplistdata;
-          isLoding = false;
-        });
-      } else {
-        print("Failed to fetch home data. Status code: ${response.statusCode}");
-        if (mounted) {
-          setState(() {
-            isLoding = false;
-          });
-        }
-      }
-    } catch (e) {
-      print("Error fetching home data: $e");
-      if (mounted) {
-        setState(() {
-          isLoding = false;
-        });
-      }
-    }
   }
 
   Widget _buildBannerCarousel(List<dynamic> banners) {
@@ -371,13 +323,6 @@ class _HomePageScreenState extends State<HomePageScreen> {
         setState(() {
           SelectedPincode = pincode;
         });
-        await gethomepageData(); // Re-fetch data after pincode change
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            content: Text(" $result"),
-            duration: const Duration(seconds: 2),
-          ),
-        );
       } else {
         print("Failed to update pincode");
       }
@@ -388,8 +333,15 @@ class _HomePageScreenState extends State<HomePageScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => sl<GetHomeDataCubit>()..gethomedetails(),
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(
+          create: (context) => sl<GetHomeDataCubit>()..gethomedetails(),
+        ),
+        BlocProvider(
+          create: (context) => sl<PincodeCubit>()..getPinCodeUseCase(),
+        ),
+      ],
       child: Scaffold(
           body: BlocConsumer<GetHomeDataCubit, GetHomeDataState>(
               listener: (context, state) {
@@ -580,34 +532,52 @@ class _HomePageScreenState extends State<HomePageScreen> {
                   ),
                 ],
               ),
-              Material(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(20),
-                elevation: 2,
-                child: InkWell(
+              BlocListener<PincodeCubit, PincodeState>(
+                listener: (context, state) {
+                  if (state is PincodeRequiredState) {
+                    _showPincodeBottomSheet(true);
+                  } else if (state is PincodeLoadingErrorState) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(state.errorMessage)));
+                  }
+                },
+                child: Material(
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(20),
-                  onTap: () => _showPincodeBottomSheet(false),
-                  child: Padding(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Icon(Icons.location_on,
-                            color: Appcolor.primaryRed, size: 16),
-                        const SizedBox(width: 4),
-                        Text(
-                          SelectedPincode ?? "Select Pincode",
-                          style: TextStyle(
-                            color: Appcolor.primaryRed,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w700,
+                  elevation: 2,
+                  child: InkWell(
+                    borderRadius: BorderRadius.circular(20),
+                    onTap: () => _showPincodeBottomSheet(false),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 7),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.location_on,
+                              color: Appcolor.primaryRed, size: 16),
+                          const SizedBox(width: 4),
+                          BlocBuilder<PincodeCubit, PincodeState>(
+                            builder: (context, state) {
+                              String displayPincode = "Select Pincode";
+                              if (state is PincodeLodedState) {
+                                displayPincode = state.pincode;
+                              }
+                              return Text(
+                                displayPincode,
+                                style: TextStyle(
+                                  color: Appcolor.primaryRed,
+                                  fontSize: 12.5,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              );
+                            },
                           ),
-                        ),
-                        const SizedBox(width: 2),
-                        Icon(Icons.keyboard_arrow_down_rounded,
-                            color: Appcolor.primaryRed, size: 18),
-                      ],
+                          const SizedBox(width: 2),
+                          Icon(Icons.keyboard_arrow_down_rounded,
+                              color: Appcolor.primaryRed, size: 18),
+                        ],
+                      ),
                     ),
                   ),
                 ),

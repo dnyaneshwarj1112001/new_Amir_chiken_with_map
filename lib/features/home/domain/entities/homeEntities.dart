@@ -1,7 +1,7 @@
 import 'package:equatable/equatable.dart';
 
 class HomeEntity extends Equatable {
-  final List<BannerEntity> banners;
+  final List<BannerEntity> banners; 
   final List<CategoryEntity> categories;
   final List<ShopEntity> shops;
   final int currentPage;

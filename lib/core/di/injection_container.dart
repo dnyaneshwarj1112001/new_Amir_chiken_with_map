@@ -14,6 +14,11 @@ import 'package:meatzo/features/home/data/repositories/GethomedatarepositoryImpl
 import 'package:meatzo/features/home/domain/repositories/getHomedataRepository.dart';
 import 'package:meatzo/features/home/domain/usecases/get_home_data_usecase.dart';
 import 'package:meatzo/features/home/presentation/bloc/get_home_data_cubit.dart';
+import 'package:meatzo/features/pincode/data/datasorce/PincodeLocalDataSource.dart';
+import 'package:meatzo/features/pincode/data/repository/pincodeRepositoryImpl.dart';
+import 'package:meatzo/features/pincode/domain/repository/pincodeRepository.dart';
+import 'package:meatzo/features/pincode/domain/usecase/get_pin_code_Use_Case.dart';
+import 'package:meatzo/features/pincode/presentation/bloc/cubit/pincode_cubit.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 final sl = GetIt.instance;
@@ -24,6 +29,8 @@ Future<void> initdependancies() async {
   sl.registerLazySingleton<ApiClient>(() => ApiClient(sl<Dio>()));
 
   //DataSource
+  sl.registerLazySingleton<PincodeLocalDataSource>(
+      () => sl<PincodeLocalDataSourceImpl>());
   sl.registerLazySingleton<AuthRemoteDataSource>(
       () => AuthRemoteDataSourceImpl(sl<ApiClient>()));
 
@@ -31,7 +38,10 @@ Future<void> initdependancies() async {
       () => HomeDataSourceImpl(sl<ApiClient>(), sl<SharedPreferences>()));
 
   // repositories
-
+  sl.registerLazySingleton<PincodeLocalDataSourceImpl>(
+      () => PincodeLocalDataSourceImpl(sl<SharedPreferences>()));
+  sl.registerLazySingleton<Pincoderepository>(
+      () => PincoderepositoryImpl(sl<PincodeLocalDataSource>()));
   sl.registerLazySingleton<Authrepository>(
       () => AuthRepositoryImpl(sl<AuthRemoteDataSource>()));
 
@@ -39,7 +49,8 @@ Future<void> initdependancies() async {
       () => Gethomedatarepositoryimpl(sl<HomeDataSource>()));
 
   //usecase
-
+  sl.registerLazySingleton<GetPinCodeUseCase>(
+      () => GetPinCodeUseCase(sl<Pincoderepository>()));
   sl.registerLazySingleton<LoginWithPhoneusecase>(
       () => LoginWithPhoneusecase(sl<Authrepository>()));
 
@@ -49,6 +60,7 @@ Future<void> initdependancies() async {
   sl.registerLazySingleton<GetHomeDataUsecase>(
       () => GetHomeDataUsecase(sl<Gethomedatarepository>()));
   // cubit bloc
+  sl.registerFactory<PincodeCubit>(() => PincodeCubit(sl<GetPinCodeUseCase>()));
   sl.registerFactory<GetHomeDataCubit>(
       () => GetHomeDataCubit(sl<GetHomeDataUsecase>()));
   sl.registerFactory<AuthCubit>(
